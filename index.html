@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从看见到行动 · 书籍介绍</title>
+<style>
+:root{
+  --ink:#152B34; --muted:#4C6671; --paper:#FBFAF5; --card:#FFFFFF;
+  --line:#DCE5E2; --teal:#0B6B60; --deep:#0E3842;
+  --blue:#235D95; --orange:#AA4923; --green:#006E60; --violet:#70498B;
+  --serif:'Noto Serif SC','Songti SC',SimSun,serif;
+  --sans:'Noto Sans SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.32;letter-spacing:.01em;margin:0}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:9;background:#fbfaf5f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
+.brand i{font:600 11px/1 Consolas,monospace;letter-spacing:.14em;color:#fff;background:var(--deep);padding:5px 6px;border-radius:3px;font-style:normal;margin-right:9px}
+.top nav{margin-left:auto;display:flex;gap:20px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.top nav a{color:var(--muted)}
+.top nav a:hover{color:var(--teal)}
+
+/* hero */
+.hero{background:var(--deep);color:#F4F1E6;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.kicker{font:600 12px/1 Consolas,monospace;letter-spacing:.22em;color:#8FD3C4;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,5.4vw,62px);letter-spacing:.03em;margin-bottom:14px;color:#FFFDF4}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);color:#CFE7E0;margin-bottom:26px}
+.hero .lede{font-size:15.5px;line-height:1.95;color:#BBD3CE;max-width:34em;margin-bottom:30px}
+.hero .lede b{color:#FFD9A8;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:5px;font-size:14.5px;font-weight:600;border:1px solid #5E8C88;color:#EAF6F2}
+.btn.primary{background:#F3C486;border-color:#F3C486;color:#2A1B08}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+.hero .art{align-self:center}
+.hero .art svg{width:100%;height:auto;display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px;margin-top:34px;padding-top:22px;border-top:1px solid #2F5C63}
+.metrics div{min-width:0}
+.metrics b{display:block;font:700 clamp(19px,1.9vw,25px)/1.25 var(--serif);color:#FFFDF4;white-space:nowrap}
+.metrics span{font-size:12.5px;color:#9EC0BB;letter-spacing:.04em}
+
+/* band */
+.band{background:#F1EFE4;border-bottom:1px solid #E2DECE}
+.band .wrap{padding:30px 28px}
+.band p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.1vw,23px);line-height:1.72;color:#233E45;max-width:52em}
+
+/* sections */
+section{padding:66px 0}
+section+section{border-top:1px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.head em{font:600 12px/1 Consolas,monospace;letter-spacing:.18em;color:var(--teal);font-style:normal;padding-top:8px}
+.head h2{font-size:clamp(25px,2.9vw,32px)}
+.intro{color:var(--muted);max-width:44em;margin-bottom:34px;font-size:15.5px}
+
+
+/* print-only contents */
+.printtoc{display:none}
+/* book-format figure */
+.swipe{display:none}
+.plate{padding:54px 0 56px;background:#FBFAF5;border-bottom:1px solid var(--line)}
+.plate .wrap{max-width:940px}
+.platelead{font-family:var(--serif);font-size:clamp(17px,1.9vw,20px);line-height:1.8;color:#223E45;margin:0 0 22px;max-width:44em}
+.bookfig{margin:0;background:#fff;border:1px solid #D8E2DE;border-radius:6px;padding:26px 26px 20px;box-shadow:0 2px 14px #12302b0a}
+.bookfig{overflow-x:auto;scrollbar-width:thin;box-shadow:inset -16px 0 14px -14px #0b2a2633}.bookfig svg{display:block;width:100%;height:auto;min-width:0}
+.bookfig figcaption{margin-top:18px;padding-top:13px;border-top:1px solid #C9DBD7;font-size:13.8px;line-height:1.8;color:#3C535B}
+.bookfig figcaption b{color:var(--teal);font-weight:600;margin-right:.45em;font-family:var(--sans)}
+.platenote{font-size:13.4px;color:#6B8079;margin:16px 0 0;line-height:1.75}.plate .swipe{margin:14px 0 0;color:#8A6A3E}
+
+/* questions */
+.qs{display:grid;gap:10px}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 20px;transition:border-color .18s}
+details.q[open]{border-color:#B7D2C9;background:#FFFDF8}
+details.q summary{cursor:pointer;list-style:none;display:flex;gap:16px;align-items:baseline;padding:16px 0;font-size:16.5px;font-weight:600;color:var(--ink)}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .n{font:600 12.5px/1 Consolas,monospace;color:#9AAFA8;letter-spacing:.08em;padding-top:5px;min-width:26px}
+details.q summary::after{content:"＋";margin-left:auto;color:var(--teal);font-size:15px;font-weight:400}
+details.q[open] summary::after{content:"－"}
+details.q .body{padding:0 0 20px 42px;color:#3B525B;font-size:15.2px}
+details.q .body p:last-child{margin-bottom:0}
+details.q .body .k{color:var(--orange);font-weight:600}
+details.q .body .src{display:block;margin-top:9px;font-size:12.5px;color:#8A9B97;letter-spacing:.02em}
+
+/* abilities */
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:8px;border-top:2px solid var(--deep)}
+.step{padding:18px 16px 22px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step b{display:block;font-family:var(--serif);font-size:21px;margin-bottom:8px}
+.step span{font-size:13.6px;color:var(--muted);line-height:1.72;display:block}
+.step i{font:600 11px/1 Consolas,monospace;color:#A9BCB6;letter-spacing:.14em;font-style:normal}
+
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.part{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:0 0 6px 6px;padding:20px 20px 22px;display:flex;flex-direction:column}
+.part .no{font:700 13px/1 Consolas,monospace;letter-spacing:.14em;color:var(--c);margin-bottom:12px}
+.part h3{font-size:19px;margin-bottom:4px}
+.part .range{font:12.5px/1 var(--sans);color:#8C9F99;letter-spacing:.04em;margin-bottom:12px}
+.part p{font-size:14px;color:#40565E;line-height:1.75;margin-bottom:14px}
+.part .take{margin-top:auto;font-size:13px;color:var(--muted);border-top:1px dashed #D5DFDB;padding-top:12px}
+.part .take b{color:var(--c);font-weight:600;display:block;margin-bottom:4px;font-size:12px;letter-spacing:.05em}
+
+/* checklist */
+.check{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:0 40px}
+.check div{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.check div i{color:var(--teal);font-style:normal;font-family:Consolas,monospace;font-size:13px;padding-top:4px}
+.check div b{font-weight:600}
+
+/* paths + kit */
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+.paths .p{border-left:2px solid var(--c);padding:2px 0 6px 18px;margin-bottom:24px}
+.paths .p h3{font-size:17px;margin-bottom:6px}
+.paths .p h3 span{font:600 11.5px/1 Consolas,monospace;color:var(--c);letter-spacing:.1em;margin-left:8px}
+.paths .p p{font-size:14.2px;color:#42585F;margin:0}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kit div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px 15px}
+.kit b{display:block;font:700 24px/1.1 var(--serif);color:var(--teal);margin-bottom:5px}
+.kit span{font-size:12.8px;color:var(--muted);line-height:1.6;display:block}
+
+/* who */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who .col{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+.who .col h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.who .col h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.who ul{margin:0;padding:0;list-style:none}
+.who li{font-size:14.4px;padding:7px 0 7px 20px;position:relative;color:#3C535B;border-bottom:1px dotted #E3EAE7}
+.who li:last-child{border-bottom:0}
+.who li::before{content:"·";position:absolute;left:6px;color:var(--c);font-weight:700}
+.who .no li{color:#6C7D81}
+.who .no li::before{content:"×";font-size:11px;color:#B9A79C}
+
+/* boundary */
+.bound{background:#F6F3EA;border:1px solid #E7E1CF;border-radius:6px;padding:28px 30px}
+.bound h3{font-size:18px;margin-bottom:16px}
+.bound ol{margin:0;padding-left:22px}
+.bound li{font-size:14.6px;color:#3F555C;margin-bottom:12px;line-height:1.78}
+.bound li:last-child{margin-bottom:0}
+.bound b{color:var(--ink)}
+
+/* footer */
+footer{background:var(--deep);color:#C8DEDA;padding:52px 0 40px}
+footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+footer h2{font-size:24px;color:#FFFDF4;margin-bottom:12px}
+footer p{color:#A8C3BE;font-size:14.4px;max-width:34em}
+footer .meta{font:12.5px/2 Consolas,var(--sans);color:#7FA6A0;letter-spacing:.03em;text-align:right}
+footer a{color:#F3C486}
+
+@media(max-width:900px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .hero .wrap{grid-template-columns:1fr;padding-top:46px;padding-bottom:46px}
+  .hero .art{order:-1;max-width:420px;margin:0 auto}
+  .ladder{grid-template-columns:1fr 1fr;border-top:0}
+  .step{border-right:0;border-top:2px solid var(--deep);border-bottom:1px solid var(--line)}
+  .parts{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr;gap:26px}
+  .check{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
+  footer .wrap{grid-template-columns:1fr}
+  footer .meta{text-align:left}
+}
+@media(max-width:740px){
+  .swipe{display:block}
+  .bookfig svg{min-width:560px}
+  .bookfig{padding:16px 14px 14px;box-shadow:none}
+  .platenote:not(.swipe){display:none}
+}
+@media(max-width:640px){
+  .kicker{letter-spacing:.13em;font-size:11px;line-height:1.7}
+  .metrics{grid-template-columns:1fr 1fr;gap:14px 10px}
+  .metrics span{font-size:11.5px}
+  .wrap{padding:0 18px}
+  .top nav{display:none}
+  section{padding:46px 0}
+  .parts{grid-template-columns:1fr}
+  .who{grid-template-columns:1fr}
+  .ladder{grid-template-columns:1fr}
+  .metrics{gap:24px}
+  .kit{grid-template-columns:1fr 1fr}
+  details.q .body{padding-left:0}
+}
+@media print{
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.actions{display:none}
+  .printtoc{display:block;margin-top:9mm;font-size:9.4pt;color:#2C444C}
+  .printtoc b{display:block;font-family:var(--serif);font-size:11pt;margin-bottom:2mm;color:#152B34}
+  .printtoc span{display:inline-block;width:48%;padding:1.5mm 0;border-bottom:1px dotted #CCD8D4;vertical-align:top}
+  details.q .body{display:block!important}
+  details.q summary::after{content:""}
+  details.q{break-inside:avoid;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:0}
+  details.q summary{padding:10px 0 4px;font-size:11pt}
+  .hero .lede,.band p{color:#222}
+  .hero .lede b{color:#8A4A12}
+  .band{background:#F4F1E6}
+  .metrics span{color:#41565c}
+  footer{background:#0E3842!important;color:#dfeeea!important}
+  body{background:#fff;font-size:10.5pt}
+  .hero{background:#fff;color:#111;padding:0}
+  .hero h1,.hero .sub,.hero .lede,.metrics b{color:#111}
+  .hero .wrap{padding:18mm 0 8mm;display:block}
+  .hero .art{display:none}
+  .plate{padding:6mm 0 2mm;background:#fff;border:0}
+  .plate .wrap{max-width:none;padding:0;break-inside:auto}
+  .platelead{font-size:10.5pt;margin-bottom:4mm}
+  .bookfig{border:0;box-shadow:none;padding:0;overflow:visible;break-inside:avoid}
+  .bookfig svg{min-width:0!important;width:100%}
+  .bookfig figcaption{font-size:8.8pt;margin-top:3mm}
+  .platenote{font-size:8.2pt;margin-top:2mm}
+  .swipe{display:none!important}
+  section{padding:10mm 0;break-inside:auto}
+  details.q .body{display:block}
+  .parts,.who,.check{break-inside:avoid}
+  .head{break-after:avoid}
+  .ladder{break-inside:auto}
+  .platelead{break-after:avoid}
+  footer{background:#fff;color:#111}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span class="brand"><i>VLA</i>从看见到行动</span>
+  <nav>
+    <a href="#q">七个问题</a><a href="#ability">能学到什么</a><a href="#parts">六篇主线</a>
+    <a href="#can">读完能做到</a><a href="#how">怎么读</a><a href="#who">适合谁</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">ROBOT LEARNING　/　MATH · CONTROL · EVIDENCE</div>
+    <h1>从看见到行动</h1>
+    <div class="sub">视觉—语言—动作系统的数学、控制与工程证据</div>
+    <p class="lede">一台桌面机器人看见红线，收到“跟踪红线”，走出三步，停在线上。这本书把这件事拆到可计算、可证明、可反驳的程度，然后问你一个更难的问题：<b>它凭什么算学会了？</b></p>
+    <div class="actions">
+      <a class="btn primary" href="从看见到行动.html">打开网页版（含 29 个实验）</a>
+      <a class="btn" href="#q">先试七个问题</a>
+    </div>
+    <div class="metrics">
+      <div><b>6 篇 34 章</b><span>从误差到独立研究</span></div>
+      <div><b>29 个</b><span>可操作的交互实验</span></div>
+      <div><b>5 座桥梁</b><span>补齐数学与视觉缺口</span></div>
+      <div><b>1,254 页</b><span>第一遍约 16 周</span></div>
+    </div>
+  </div>
+  <div class="art"><svg viewBox="0 0 640 430" role="img" aria-label="一束视线落在坐标网格上，机械手沿标记路径接近目标"> <defs> <pattern id="g" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" stroke="#71a6a0" fill="none" stroke-width="1.2"/></pattern> <linearGradient id="beam" x2="0.3" y2="1"><stop stop-color="#ffe2ab" stop-opacity=".8"/><stop offset="1" stop-color="#f5ba7a" stop-opacity=".09"/></linearGradient> <linearGradient id="metal" x2="1" y2=".3"><stop stop-color="#f9f6e9"/><stop offset="1" stop-color="#acd7ca"/></linearGradient> </defs> <g transform="matrix(1 .48 -1 .48 283 117)"><rect width="324" height="270" fill="url(#g)" stroke="#aacbc5"/><path d="M0 108H324M162 0V270" stroke="#cee3d9" stroke-dasharray="8 5" fill="none"/><circle cx="162" cy="108" r="80" stroke="#9dd8cb" stroke-width="1.5" fill="none"/><circle cx="162" cy="108" r="58" stroke="#9dd8cb" stroke-dasharray="5 6" fill="none"/></g> <path d="M155 121L220 271 334 320 433 246 303 210Z" fill="url(#beam)"/><g stroke="#f4c68b" stroke-width="1.3" stroke-dasharray="6 7" fill="none"><path d="M155 121L220 271 334 320 433 246 303 210Z M155 121L433 246M155 121L334 320"/></g> <g stroke="#c7e2d7" stroke-width="1.6" stroke-linejoin="round"><path d="M68 72l56-26 67 30-54 27z" fill="#e7f1e0"/><path d="M68 72v51l69 33v-53z" fill="#5eaaa0"/><path d="M137 103v53l54-27V76z" fill="#275c65"/><ellipse cx="163" cy="116" rx="19" ry="22" fill="#103d46"/><ellipse cx="163" cy="116" rx="11" ry="14" fill="#92d9be"/><path d="M85 95l18 9m-18-2 18 9"/></g> <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M526 266L562 126 422 58 333 134" stroke="#0b323c" stroke-width="63"/><path d="M526 266L562 126 422 58 333 134" stroke="#69a89f" stroke-width="55"/><path d="M517 259L553 123 417 56 330 130" stroke="url(#metal)" stroke-width="43"/><path d="M532 232l17-67M514 111l-57-28m-59-2-39 32" stroke="#548b87" stroke-width="3"/></g> <g fill="#194b52" stroke="#c8e8db" stroke-width="5"><circle cx="556" cy="125" r="30"/><circle cx="419" cy="58" r="29"/><circle cx="332" cy="134" r="22"/></g> <g fill="#85c3b2"><circle cx="556" cy="125" r="11"/><circle cx="419" cy="58" r="11"/><circle cx="332" cy="134" r="8"/></g> <g stroke="#123f44" stroke-width="2" fill="url(#metal)"><path d="M478 262v29a48 16 0 0 0 96 0v-29z"/><ellipse cx="526" cy="262" rx="48" ry="16"/><path d="M317 150h31v30h-31z"/><rect x="291" y="174" width="83" height="17" rx="4"/><path d="M293 191v26l13 13h9v-11l-8-8v-20zM372 191v26l-13 13h-9v-11l8-8v-20z"/></g> <path d="M333 200v70" stroke="#ffc786" stroke-dasharray="4 4"/><g stroke="#783f31" stroke-width="1.5" stroke-linejoin="round"><path d="M301 260l32-15 32 15-32 16z" fill="#ffba80"/><path d="M301 260v22l32 16v-22z" fill="#fa7e53"/><path d="M365 260v22l-32 16v-22z" fill="#c95438"/></g> <g stroke="#ffbb81" stroke-width="2.8" fill="none"><path d="M114 256L170 284 224 309 281 283" stroke-dasharray="7 6"/><path d="M264 282l17 1-10 13"/><circle cx="114" cy="256" r="5"/><circle cx="224" cy="309" r="5"/></g> <g font-family="Consolas,monospace" font-size="13" fill="#c4e8de" letter-spacing="1.4"><text x="63" y="32">01 / VISION</text><text x="44" y="343">02 / LANGUAGE</text><text x="427" y="360">03 / ACTION</text></g></svg></div>
+</div></header>
+
+<div class="band"><div class="wrap">
+  <p>这本书不教你调一个模型。它教你在一台机器做对或做错时，说清楚<strong>是哪一步的哪一个假设</strong>在起作用——以及这句话能被什么记录推翻。</p>
+</div></div>
+
+<div class="printtoc"><b>这一页讲什么</b>
+  <span>01　先猜七个问题</span><span>02　六种能力</span>
+  <span>03　六篇主线与“带走”</span><span>04　读完能做到的八件事</span>
+  <span>05　三种读法与配套</span><span>06　适合谁 / 不适合谁</span>
+  <span>—　三条边界</span><span>—　版本与联系</span>
+</div>
+
+<section class="plate" id="figure"><div class="wrap">
+  <p class="platelead">这本书的每一章都从一张能复算的图开始。整本书的起点，就是下面这一张。</p>
+  <p class="platenote swipe">手机上左右滑动可看全这张图。</p>
+  <figure class="bookfig"><svg viewBox="0 0 800 500" width="100%" role="img" aria-label="一次动作的闭环：一个 50 毫秒周期内的七段">
+<defs><marker id="fig-01-1-arrow-08776E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#08776E"/></marker><marker id="fig-01-1-arrow-163847" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#163847"/></marker><marker id="fig-01-1-arrow-B94E27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#B94E27"/></marker></defs>
+<rect x="0" y="0" width="800" height="500" fill="#FFFFFF"/>
+<text x="400.0" y="40.0" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#163847" text-anchor="middle" font-weight="bold">一个 50 毫秒周期：七段首尾相接</text>
+<text x="400.0" y="70.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="normal">两行接续同一周期，箭头为数据流向；下标 k 为周期编号</text>
+<rect x="60.0" y="104.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="130.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">观测</text>
+<text x="130.0" y="155.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal"><tspan>o</tspan><tspan dy="5">k</tspan><tspan dy="-5">, q</tspan><tspan dy="5">k</tspan></text>
+<rect x="232.0" y="104.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="302.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">提议</text>
+<text x="302.0" y="155.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal"><tspan>û</tspan><tspan dy="5">k</tspan><tspan dy="-5"> 毫米</tspan></text>
+<rect x="404.0" y="104.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="474.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">检查接管</text>
+<text x="474.0" y="155.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal"><tspan>β</tspan><tspan dy="5">k</tspan><tspan dy="-5">, v</tspan><tspan dy="5">k</tspan></text>
+<rect x="576.0" y="104.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="646.0" y="131.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">逐轴限幅</text>
+<text x="646.0" y="155.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal">截到 ±8 毫米</text>
+<rect x="576.0" y="262.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="646.0" y="289.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">下发</text>
+<text x="646.0" y="313.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal">执行器指令</text>
+<rect x="404.0" y="262.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="474.0" y="289.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">状态改变</text>
+<text x="474.0" y="313.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal"><tspan>s</tspan><tspan dy="5">k</tspan><tspan dy="-5">+a</tspan><tspan dy="5">k</tspan></text>
+<rect x="232.0" y="262.0" width="140.0" height="62.0" fill="#FFFFFF" stroke="#163847" stroke-width="2.0" rx="8"/>
+<text x="302.0" y="289.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#163847" text-anchor="middle" font-weight="bold">再观测</text>
+<text x="302.0" y="313.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#08776E" text-anchor="middle" font-weight="normal">下一周期观测</text>
+<line x1="201.0" y1="135.0" x2="227.0" y2="135.0" stroke="#163847" stroke-width="2.2"/>
+<path d="M214.0,135.0 L227.0,135.0" fill="none" stroke="#163847" stroke-width="2.2" marker-end="url(#fig-01-1-arrow-163847)"/>
+<line x1="373.0" y1="135.0" x2="399.0" y2="135.0" stroke="#163847" stroke-width="2.2"/>
+<path d="M386.0,135.0 L399.0,135.0" fill="none" stroke="#163847" stroke-width="2.2" marker-end="url(#fig-01-1-arrow-163847)"/>
+<line x1="545.0" y1="135.0" x2="571.0" y2="135.0" stroke="#163847" stroke-width="2.2"/>
+<path d="M558.0,135.0 L571.0,135.0" fill="none" stroke="#163847" stroke-width="2.2" marker-end="url(#fig-01-1-arrow-163847)"/>
+<path d="M716,135.0 L748,135.0 L748,293.0 L724,293.0" fill="none" stroke="#B94E27" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-01-1-arrow-B94E27)"/>
+<text x="738.0" y="206.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#B94E27" text-anchor="end" font-weight="normal">同周期</text>
+<line x1="573.0" y1="293.0" x2="552.0" y2="293.0" stroke="#163847" stroke-width="2.2"/>
+<path d="M562.5,293.0 L552.0,293.0" fill="none" stroke="#163847" stroke-width="2.2" marker-end="url(#fig-01-1-arrow-163847)"/>
+<line x1="401.0" y1="293.0" x2="380.0" y2="293.0" stroke="#163847" stroke-width="2.2"/>
+<path d="M390.5,293.0 L380.0,293.0" fill="none" stroke="#163847" stroke-width="2.2" marker-end="url(#fig-01-1-arrow-163847)"/>
+<path d="M232,293.0 L150,293.0 L150,168.0" fill="none" stroke="#163847" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-01-1-arrow-163847)"/>
+<text x="140.0" y="232.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#163847" text-anchor="end" font-weight="normal">闭环</text>
+<line x1="60.0" y1="396.0" x2="716.0" y2="396.0" stroke="#DCE6E7" stroke-width="2.0"/>
+<line x1="60.0" y1="388.0" x2="60.0" y2="404.0" stroke="#DCE6E7" stroke-width="2.0"/>
+<line x1="716.0" y1="388.0" x2="716.0" y2="404.0" stroke="#DCE6E7" stroke-width="2.0"/>
+<path d="M62,396 L714,396" fill="none" stroke="#08776E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fig-01-1-arrow-08776E)"/>
+<text x="388.0" y="424.0" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#08776E" text-anchor="middle" font-weight="normal"><tspan>一个控制周期 50 毫秒：t</tspan><tspan dy="5">k</tspan><tspan dy="-5">=50k 到 t</tspan><tspan dy="5">k</tspan><tspan dy="-5">+50 毫秒</tspan></text>
+<text x="400.0" y="462.0" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#163847" text-anchor="middle" font-weight="normal"><tspan>单位：毫米、毫秒；β</tspan><tspan dy="5">k</tspan><tspan dy="-5"> 只作用于检查接管</tspan></text>
+</svg><figcaption><b>图 1-1</b>　一次动作的闭环。箭头表示数据流向，框宽不代表耗时；接管发生在限幅之前，下一次观测在下一个周期的同一时刻开始。</figcaption></figure>
+  <p class="platenote">此图对应第 1 章 1.3 节。全书插图统一为矢量、白底、图注在下；网页版可点开放大，PDF 里放大不失真。</p>
+</div></section>
+
+<section id="q"><div class="wrap">
+  <div class="head"><em>01</em><h2>先猜七个问题</h2></div>
+  <p class="intro">它们都来自书里的算例，都可以只用高数和线代复算。先写下你的答案，再展开对照。</p>
+  <div class="qs">
+    <details class="q"><summary><span class="n">Q1</span>终点误差是 0，为什么仍可能什么都没学会？</summary>
+      <div class="body"><p>机器人的三次提议是 −2、+2、0，实际下发却是 −2、<span class="k">−2</span>、0：第二步被外部脚本改写了。执行提议的话它会停在 0，离红线 4 毫米。终点合格证明的是这次<strong>系统</strong>合格，不是策略合格。</p>
+      <p>更麻烦的是复核方式：把后续动作固定来重放，和让策略重新观察再行动，回答的是两个不同问题。</p>
+      <span class="src">第 1 章 · 1.3 一次动作的去向　/　第 17 章 闭环误差</span></div></details>
+
+    <details class="q"><summary><span class="n">Q2</span>单步只有 1% 出错，100 步后会偏多远？</summary>
+      <div class="body"><p>取决于错误能不能被纠正。同一个 1% 的单步偏离概率、同一个 100 步时域：恢复率 0.5 时累计期望偏离是 <span class="k">1.94 毫米</span>，完全不恢复时是 <span class="k">37.24 毫米</span>——差 19 倍。</p>
+      <p>“单步准确率”不含恢复能力这一项，所以它单独不足以预测闭环表现。</p>
+      <span class="src">第 17 章 · 17.2 一个可精确求解的偏离与恢复模型</span></div></details>
+
+    <details class="q"><summary><span class="n">Q3</span>损失更小，为什么动作反而撞上障碍？</summary>
+      <div class="body"><p>两条都合法的路线一条向左绕、一条向右绕，都从 (0,0) 走到 (0,6)。平方损失最优的是二者的平均：一条径直穿过中间，而中间正是禁区 <em>x</em>∈(−2,2)、<em>y</em>∈[2,4]。</p>
+      <p>条件均值是“最省误差的答案”，不是“最可能被执行的答案”。这也是生成模型在多峰动作上被引入的理由。</p>
+      <span class="src">第 21 章 · 21.1 哪种误差奖励了折中</span></div></details>
+
+    <details class="q"><summary><span class="n">Q4</span>图和词都看到了，为什么还是答不对“左边和红色”？</summary>
+      <div class="body"><p>把布局项与指令项相加再取符号，四格里至多对 3 格：两组对角读数之和必须相等，而“四格全对”要求它同时小于零和大于零。</p>
+      <p>这不是训练不够，是结构的天花板；要突破得让查询随指令变化——乘法项才带得动第四格。</p>
+      <span class="src">第 27 章 · 27.2 一次读取的表达限制（附五条结构条件）</span></div></details>
+
+    <details class="q"><summary><span class="n">Q5</span>计算 52 毫秒就完成了，为什么动作最早 100 毫秒才生效？</summary>
+      <div class="body"><p>接口只在 50 毫秒的周期边界锁存。52 毫秒错过了第 50 毫秒那次，就等第 100 毫秒；此时图像已经陈旧两个周期。</p>
+      <p>“算得快”与“生效早”是两个指标。实时性要按截止期与锁存规则算，不能只看平均耗时。</p>
+      <span class="src">第 28 章 · 28.5 测一次控制循环</span></div></details>
+
+    <details class="q"><summary><span class="n">Q6</span>100 次零失败，能证明失败率低于 1% 吗？</summary>
+      <div class="body"><p>不能。独立同分布、样本量预先固定时，100 次零失败只给出单侧 95% 上界 <span class="k">2.95%</span>；要把上界压到 0.1%，需要 <span class="k">2995</span> 次零失败。</p>
+      <p>而且这条界说的是失败率，不是“不会失败”；它也不覆盖分布改变后的新场景。</p>
+      <span class="src">第 33 章 · 33.6 可审计的安全结论</span></div></details>
+
+    <details class="q"><summary><span class="n">Q7</span>两个峰相距两个标准差，密度为什么只有一个峰？</summary>
+      <div class="body"><p>等权高斯的混合不是“把两个峰摆上去”。中心距恰为 2σ 时，中点处两个分量的贡献把凹陷填平，混合密度只剩一个峰；要到约 6σ 才看得出清晰的双峰。</p>
+      <p>“几个分量”与“几个峰”是两件事，这直接决定得分场与生成路径的形状。</p>
+      <span class="src">第 21 章 · 21.3 噪声回归与得分</span></div></details>
+  </div>
+</div></section>
+
+<section id="ability"><div class="wrap">
+  <div class="head"><em>02</em><h2>六种能力，一条递进的路</h2></div>
+  <p class="intro">书里每一章都朝这六件事各推进一格。它们也是这门课真正的考核对象。</p>
+  <div class="ladder">
+    <div class="step"><i>01</i><b>看得见</b><span>把现象画成可核对的图：谁看见什么、误差落在哪一步。</span></div>
+    <div class="step"><i>02</i><b>想得通</b><span>说清一个对象为什么被造出来：没有它时缺了什么。</span></div>
+    <div class="step"><i>03</i><b>算得出</b><span>手算与代码复核同一个数，单位与分母都不丢。</span></div>
+    <div class="step"><i>04</i><b>证得明</b><span>重建证明，指出哪一步第一次用了哪条假设。</span></div>
+    <div class="step"><i>05</i><b>做得成</b><span>把网络输出接上控制器：限幅、延迟、锁存与回退。</span></div>
+    <div class="step"><i>06</i><b>能质疑</b><span>构造反例、拆假设，区分“没检到”与“不存在”。</span></div>
+  </div>
+</div></section>
+
+<section id="parts"><div class="wrap">
+  <div class="head"><em>03</em><h2>六篇，每篇交给你一件工具</h2></div>
+  <p class="intro">主线不是知识点的集合，而是一条交接链：上一篇留下的问题，正是下一篇的对象。</p>
+  <div class="parts">
+    <div class="part" style="--c:var(--blue)"><div class="no">I</div><h3>表示与推断</h3><div class="range">第 1–7 章</div>
+      <p>把“看见了什么”变成能比较的量：坐标、范数、概率、条件期望、散度、凸约束。顺手拆掉一个误解——三个工程师报 7、5、4 毫米都没错，他们量的不是同一件事。</p>
+      <div class="take"><b>带走</b>用同一把尺报误差，并说清这把尺的取等方向。</div></div>
+
+    <div class="part" style="--c:var(--orange)"><div class="no">II</div><h3>学习与控制</h3><div class="range">第 8–11 章</div>
+      <p>把预测放回回路：反向传播怎么算、几何与时间怎么对齐、LQR 为什么倒着推、Lyapunov 与压缩映射凭什么保证“越来越近”。</p>
+      <div class="take"><b>带走</b>一个能把“收敛”写成不等式的习惯。</div></div>
+
+    <div class="part" style="--c:var(--green)"><div class="no">III</div><h3>序列决策</h3><div class="range">第 12–19 章</div>
+      <p>让当下的动作对未来的回报负责：Bellman 算子、压缩与停止准则、部分观测下的信念、从样本估值，到策略梯度与信赖域。</p>
+      <div class="take"><b>带走</b>用残差给出“还差多少”的硬区间，而不是凭感觉停机。</div></div>
+
+    <div class="part" style="--c:var(--violet)"><div class="no">IV</div><h3>生成与世界模型</h3><div class="range">第 20–25 章</div>
+      <p>比较多条未来：密度与数值积分、扩散与流匹配、基于模型的回报差、Transformer 的读取、表征的可辨识性、想象与闭环稳定。</p>
+      <div class="take"><b>带走</b>分清“分布对”“样本对”“均值对”是三件不同的事。</div></div>
+
+    <div class="part" style="--c:#255675"><div class="no">V</div><h3>多模态策略</h3><div class="range">第 26–28 章</div>
+      <p>把网络输出变成毫米：反归一化、盒投影、动作头、四格任务下的表达限制、动作块与实时预算。每一步都核形状、量纲与生效时刻。</p>
+      <div class="take"><b>带走</b>从日志定位失败的那一步，而不是重训一遍碰运气。</div></div>
+
+    <div class="part" style="--c:#795329"><div class="no">VI</div><h3>迁移与研究</h3><div class="range">第 29–34 章</div>
+      <p>判断一次成功能支持多大的主张：多任务与负迁移、跨具身对齐、仿真差距、配对统计、安全证据，最后做一次能被别人推翻的独立研究。</p>
+      <div class="take"><b>带走</b>把“更好”拆成可检验的效应与不确定性。</div></div>
+  </div>
+</div></section>
+
+<section id="can"><div class="wrap">
+  <div class="head"><em>04</em><h2>读完这本书，你具体能做到</h2></div>
+  <p class="intro">下面每一条都能在纸上或一段代码里当堂核验，不需要 GPU，也不需要真实机械臂。</p>
+  <div class="check">
+    <div><i>01</i><span>读一条控制日志，分清<b>提议</b>、<b>检查后动作</b>与<b>实发动作</b>，并判断这次成功有多少来自外部接管。</span></div>
+    <div><i>02</i><span>用三种范数报同一个偏差，说明为什么“误差 1 毫米”必须附上用的是哪把尺。</span></div>
+    <div><i>03</i><span>从一张频数表算出后验，并指出把分母从“层”换成“全体”时，结论换了哪个问题。</span></div>
+    <div><i>04</i><span>手写两层网络的反向传播，用中心差分核验其中一个权重，并解释为什么差分只能证伪。</span></div>
+    <div><i>05</i><span>用压缩映射给出迭代次数与误差的硬区间，说明为什么这个区间不随轮次自动变窄。</span></div>
+    <div><i>06</i><span>写出 Bellman 算子的压缩性证明，并指出 <em>γ</em>=1 时哪一步先失效。</span></div>
+    <div><i>07</i><span>手算一次注意力的权重与读出，说明为什么权重高不等于因果贡献大。</span></div>
+    <div><i>08</i><span>设计一次配对实验，报告效应量与区间；说清 100 次零失败到底支持什么、不支持什么。</span></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="head"><em>05</em><h2>三种读法，一套配套</h2></div>
+  <p class="intro">1,254 页不是一学期读完的量。书里给每一条路标好了入口，也标好了可以跳过的地方。</p>
+  <div class="two">
+    <div class="paths">
+      <div class="p" style="--c:var(--teal)"><h3>十六周主线<span>第一遍</span></h3><p>每周一个章前问题、两三个指定节次、一个手算。只读主例与定义，把证明当“注明条件的工具”先用起来；每周独立重写一个推理步骤。</p></div>
+      <div class="p" style="--c:var(--blue)"><h3>数学强化<span>第二学期</span></h3><p>补 2.3–2.6、4.3–4.7、6.2–6.6、7.2–7.6，再从 11.5 的压缩接到 12.5–12.6 与第 13 章。每个证明写三行旁注：用了什么假设、能不能取等、删掉哪条会坏。</p></div>
+      <div class="p" style="--c:var(--orange)"><h3>研究项目<span>综合训练</span></h3><p>在 29–31 章选一个迁移问题，配 32–34 章，做一次可复现的对照。结论允许是“不采用”与“证据不足”。</p></div>
+    </div>
+    <div class="kit">
+      <div><b>4</b><span>阅读地图：六篇总览、四条逻辑线、补页索引、自检与答辩</span></div>
+      <div><b>5</b><span>桥梁：数学语言、矩阵求导、像素到词元、概率到生成、读一篇论文</span></div>
+      <div><b>10</b><span>数学补页 M0–M8（含 M4b），随用随查</span></div>
+      <div><b>16</b><span>深入研读：反例、边界与一般证明</span></div>
+      <div><b>29</b><span>交互实验：可调参数、可逐步推演、可全屏讲课</span></div>
+      <div><b>34</b><span>章前自测：先猜、手算、证明思路、提示与核对</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <div class="head"><em>06</em><h2>适合谁，不适合谁</h2></div>
+  <div class="who">
+    <div class="col" style="--c:var(--teal)"><h3>这本书为你写的</h3><ul>
+      <li>大二及以上，学过高数与线性代数；概率论、控制、机器学习都不是先修。</li>
+      <li>能读论文的标题与摘要，但一遇到“由某某不等式可得”就卡住。</li>
+      <li>要做一个真系统，需要知道界的条件，而不只是跑通一个 demo。</li>
+      <li>教师：章前问题、算例与实验可以直接拿去做课堂材料。</li>
+    </ul></div>
+    <div class="col no" style="--c:#B0715B"><h3>它不打算满足的期待</h3><ul>
+      <li>现成的模型实现、调参脚本与排行榜复现。</li>
+      <li>只要结论、不要条件；把“实验表明”当作证明。</li>
+      <li>真实机械臂上的安全认证与现场授权。</li>
+      <li>一本读完就能发论文的速成手册。</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="bound">
+    <h3>这本书坚持的三条边界</h3>
+    <ol>
+      <li><b>数字分四类，不混用。</b>解析值、构造例、计划测量、文献实测各有标记。没有运行记录的地方写“理论预测”，不写成实测。</li>
+      <li><b>交互是构造仿真，不是真模型。</b>网页里的实验可复算、可改参数，但它演示的是机制，不是训练好的 VLA，也不是硬件实验。</li>
+      <li><b>有限次成功不证明普遍结论。</b>每个定理都写明条件；删掉条件就不再保证。一个反例可以推翻全称命题，一万次成功不能代替它的证明。</li>
+    </ol>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <h2>从看见到行动</h2>
+    <p>视觉—语言—动作系统的数学、控制与工程证据。六篇三十四章，从一条红线走到一次能被别人复核的研究。</p>
+    <p style="margin-top:18px"><a href="从看见到行动.html">网页版（29 个实验）</a>　·　<a href="书籍介绍.pdf">本页打印版</a></p>
+  </div>
+  <div class="meta">
+    大二教学版 · 图文重制<br>
+    六篇 34 章　/　1,254 页<br>
+    数学补页 10　/　研读 16<br>
+    桥梁 5　/　实验 29　/　图 36
+  </div>
+</div></footer>
+
+</body>
+</html>
